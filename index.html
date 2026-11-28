@@ -188,7 +188,7 @@ th{font-size:11.5px}
 .g2{gap:6px}.row{margin-top:8px;gap:6px}.tot{font-size:16px}.mt{font-size:13px}
 .lk{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:9px;background:var(--acs);color:var(--acxs);text-decoration:none;font-weight:600;font-size:13px}
 @media print{body{background:#fff}#sb,.tb,.top{display:none!important}.wrap{margin:0!important}.noprint{display:none!important}.wrap{padding:0;max-width:none}.iv{border:0;zoom:1!important}}
-/* 1.18.0 live preview */
+/* 1.18.1 live preview */
 .top{position:sticky;top:0;z-index:6}
 .tb{position:static}
 #lp{background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 8px 18px rgba(0,0,0,.14)}
@@ -207,7 +207,7 @@ th{font-size:11.5px}
 </style>
 </head>
 <body>
-<aside id="sb" class="noprint"><div class="sbh"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f2a3a"/><circle cx="32" cy="32" r="21" fill="none" stroke="#2dd4bf" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#5eead4" stroke-width="3" opacity=".55"/><path d="M26 33l4.5 4.5L39 27" stroke="#f59e0b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>دقّة</b><span>تصحيح الفواتير · 1.18.0</span></div></div><nav id="nv"></nav><div class="sbf">الأرشيف محفوظ على جهازك</div></aside><div id="ov" class="noprint" onclick="menu(0)"></div>
+<aside id="sb" class="noprint"><div class="sbh"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f2a3a"/><circle cx="32" cy="32" r="21" fill="none" stroke="#2dd4bf" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#5eead4" stroke-width="3" opacity=".55"/><path d="M26 33l4.5 4.5L39 27" stroke="#f59e0b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>دقّة</b><span>تصحيح الفواتير · 1.18.1</span></div></div><nav id="nv"></nav><div class="sbf">الأرشيف محفوظ على جهازك</div></aside><div id="ov" class="noprint" onclick="menu(0)"></div>
 <div class="top noprint"><header class="tb noprint"><button class="ib" onclick="menu(1)" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tt" id="tt"></div><div class="chip" id="chip">0 ج</div></header>
 <nav id="tabs"></nav><div id="lp" style="display:none"><div class="lph"><button id="lt1" class="s on" onclick="lpTab(1)">الجديدة</button><button id="lt2" class="s" onclick="lpTab(2)">الأصلية</button><span class="sp"></span><select id="fnq" onchange="setFontQ()" aria-label="الخط" style="width:auto;max-width:130px;min-height:32px;font-size:12.5px;padding:0 8px"></select><button class="ib" onclick="lpH()" aria-label="حجم المعاينة">↕</button><button class="ib" onclick="lpToggle()" aria-label="إغلاق">✕</button></div><div id="lpb"><div id="lv" class="iv"></div><div id="lo" style="display:none"></div></div></div></div>
 <div class="wrap">
@@ -289,7 +289,7 @@ th{font-size:11.5px}
 </div>
 <div id="inv"></div>
 <div class="bar noprint"><button onclick="lpToggle()"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="lpbl">معاينة</span></button><button class="am" onclick="saveIt('png')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>حفظ صورة</button><button onclick="shareIt()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>واتساب</button></div>
-<div class="ver noprint">الإصدار 1.18.0<span id="offs"></span></div>
+<div class="ver noprint">الإصدار 1.18.1<span id="offs"></span></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -315,7 +315,7 @@ function draw(){
   '<td id="r'+i+'">'+fmt(num(it.p)*num(it.q))+'</td>'+
   '<td><button class="d" onclick="delRow('+i+')">✕</button></td></tr>';
  });
- document.getElementById("tb").innerHTML=h;upd();saveDraft();
+ document.getElementById("tb").innerHTML=h;stale();upd();saveDraft();
 }
 var ED=[];
 function r2(x){return Math.round(x*100)/100}
@@ -350,16 +350,17 @@ function doPaste(){
  if(items.length===1&&!items[0].n&&!items[0].p&&!items[0].q)items=[];
  items=items.concat(out);document.getElementById("paste").value="";draw();
 }
-var imgEl=null,rot=0,shareBlob=null;
+var imgEl=null,rot=0,shareBlob=null,lastRead=null;
+function stale(){shareBlob=null;var o=document.getElementById("out");if(o)o.innerHTML=""}
 document.getElementById("img").addEventListener("change",function(e){
- var f=e.target.files[0];if(!f)return;imgFile=f;
+ var f=e.target.files[0];if(!f)return;imgFile=f;imgEl=null;if(lpOn&&lpT===2)loadOrig();
  var u=URL.createObjectURL(f),im=new Image();
  im.onload=function(){imgEl=im;if(lpOn&&lpT===2)loadOrig()};
  im.onerror=function(){imgEl=null};
  im.src=u;
 });
 function processed(){return Promise.resolve(imgFile)}
-document.addEventListener("input",function(){shareBlob=null;saveDraft();upd()});
+document.addEventListener("input",function(){stale();saveDraft();upd()});
 document.addEventListener("change",function(){lv()});
 (function(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
  document.getElementById("dt").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())})();
@@ -469,8 +470,11 @@ async function readImg(){
   if(!d)throw last||{code:"http_503"};
   var arr=((d&&d.items)||[]).map(function(x){return{n:String(x.n||""),p:String(x.p==null?"":x.p),q:String(x.q==null?"":x.q),t:x.t==null?"":String(x.t)}});
   if(!arr.length)throw {code:"empty"};
+  var swap=!!(lastRead&&lastRead!==imgFile);
+  if(swap){archNow(false);invId=newId();["nw","gtv","oaf","orm","otd","pd"].forEach(function(i){$(i).value=""});$("ds").value="0";ED=[]}
+  lastRead=imgFile;
   tpl.x=(Array.isArray(d.extra)?d.extra:[]).filter(function(r){return r&&(r.l||r.v)}).map(function(r){return{l:String(r.l||""),v:String(r.v||"")}});xUI();tpl.L=Object.assign({},DL);if(d.labels)Object.keys(DL).forEach(function(k){var v=d.labels[k];if(v)tpl.L[k]=String(v)});applyStyle(d.style||{});lbUI();readRef={total:(d&&d.total!=null&&num(d.total)>0)?num(d.total):null};items=arr;draw();
-  var set=function(id,v){if(v&&!document.getElementById(id).value)document.getElementById(id).value=v};
+  var set=function(id,v){if(v&&(swap||!document.getElementById(id).value))document.getElementById(id).value=v};
   set("cu",d.customer);set("orig",d.number);set("mg",d.manager);set("co",d.title);if(d.footer)document.getElementById("ft").value=String(d.footer);if(d.code)document.getElementById("cd").value=String(d.code);
   go(1);st.textContent="تمت قراءة "+arr.length+" صنف. راجع التنبيهات تحت الجدول وعدّل.";
  }catch(e){
@@ -654,7 +658,8 @@ $("nv").innerHTML=SEC.map(function(x,i){return '<button onclick="go('+i+')"><svg
 var SH=["بيانات","أصناف","دفع وشكل","إصدار","أرشيف","مفتاح"];
 $("tabs").innerHTML=SH.map(function(x,i){return '<button onclick="go('+i+')">'+x+'</button>'}).join("");
 function menu(o){$("sb").classList.toggle("open",!!o);$("ov").style.display=o?"block":"none"}
-function go(i){document.querySelectorAll(".wrap>.card").forEach(function(c,k){c.style.display=k===i?"":"none"});
+function go(i){if(i===3){var ev=$("inv");paintInv(ev,invHtml());ev.style.display="block";fit()}
+document.querySelectorAll(".wrap>.card").forEach(function(c,k){c.style.display=k===i?"":"none"});
  document.body.setAttribute("data-s",i);$("tt").textContent=SEC[i][0];
  [].forEach.call($("nv").children,function(b,k){b.className=k===i?"on":""});[].forEach.call($("tabs").children,function(b,k){b.className=k===i?"on":"";if(k===i)try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}});menu(0);window.scrollTo(0,0);try{sessionStorage.setItem("sec",i)}catch(e){}}
 var s0=0;try{s0=+sessionStorage.getItem("sec")||0}catch(e){}
