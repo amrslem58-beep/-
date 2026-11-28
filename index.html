@@ -188,7 +188,7 @@ th{font-size:11.5px}
 .g2{gap:6px}.row{margin-top:8px;gap:6px}.tot{font-size:16px}.mt{font-size:13px}
 .lk{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:9px;background:var(--acs);color:var(--acxs);text-decoration:none;font-weight:600;font-size:13px}
 @media print{body{background:#fff}#sb,.tb,.top{display:none!important}.wrap{margin:0!important}.noprint{display:none!important}.wrap{padding:0;max-width:none}.iv{border:0;zoom:1!important}}
-/* 1.17.0 live preview */
+/* 1.18.0 live preview */
 .top{position:sticky;top:0;z-index:6}
 .tb{position:static}
 #lp{background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 8px 18px rgba(0,0,0,.14)}
@@ -199,12 +199,17 @@ th{font-size:11.5px}
 #lv{display:block;margin:0 auto}
 #lo img{width:100%;display:block}
 @media(min-width:900px){#lp{margin-right:250px}}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:var(--card);border-bottom:1px solid var(--bd);scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:30px;padding:0 13px;background:var(--tint);color:var(--ac)}
+#tabs button.on{background:var(--acs);color:var(--acxs)}
+@media(min-width:900px){#tabs{display:none}}
 </style>
 </head>
 <body>
-<aside id="sb" class="noprint"><div class="sbh"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f2a3a"/><circle cx="32" cy="32" r="21" fill="none" stroke="#2dd4bf" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#5eead4" stroke-width="3" opacity=".55"/><path d="M26 33l4.5 4.5L39 27" stroke="#f59e0b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>دقّة</b><span>تصحيح الفواتير · 1.17.0</span></div></div><nav id="nv"></nav><div class="sbf">الأرشيف محفوظ على جهازك</div></aside><div id="ov" class="noprint" onclick="menu(0)"></div>
+<aside id="sb" class="noprint"><div class="sbh"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f2a3a"/><circle cx="32" cy="32" r="21" fill="none" stroke="#2dd4bf" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#5eead4" stroke-width="3" opacity=".55"/><path d="M26 33l4.5 4.5L39 27" stroke="#f59e0b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>دقّة</b><span>تصحيح الفواتير · 1.18.0</span></div></div><nav id="nv"></nav><div class="sbf">الأرشيف محفوظ على جهازك</div></aside><div id="ov" class="noprint" onclick="menu(0)"></div>
 <div class="top noprint"><header class="tb noprint"><button class="ib" onclick="menu(1)" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tt" id="tt"></div><div class="chip" id="chip">0 ج</div></header>
-<div id="lp" style="display:none"><div class="lph"><button id="lt1" class="s on" onclick="lpTab(1)">الجديدة</button><button id="lt2" class="s" onclick="lpTab(2)">الأصلية</button><span class="sp"></span><button class="ib" onclick="lpH()" aria-label="حجم المعاينة">↕</button><button class="ib" onclick="lpToggle()" aria-label="إغلاق">✕</button></div><div id="lpb"><div id="lv" class="iv"></div><div id="lo" style="display:none"></div></div></div></div>
+<nav id="tabs"></nav><div id="lp" style="display:none"><div class="lph"><button id="lt1" class="s on" onclick="lpTab(1)">الجديدة</button><button id="lt2" class="s" onclick="lpTab(2)">الأصلية</button><span class="sp"></span><select id="fnq" onchange="setFontQ()" aria-label="الخط" style="width:auto;max-width:130px;min-height:32px;font-size:12.5px;padding:0 8px"></select><button class="ib" onclick="lpH()" aria-label="حجم المعاينة">↕</button><button class="ib" onclick="lpToggle()" aria-label="إغلاق">✕</button></div><div id="lpb"><div id="lv" class="iv"></div><div id="lo" style="display:none"></div></div></div></div>
 <div class="wrap">
 
 <div class="card noprint">
@@ -229,9 +234,8 @@ th{font-size:11.5px}
 <textarea id="paste" rows="3" placeholder="ارز فرن&#9;15.85&#9;25"></textarea>
 <div class="row"><button class="s" onclick="doPaste()">إضافة من اللصق</button><button class="s" onclick="addRow()">+ صنف</button></div>
 <div class="tw"><table><thead><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
-<div class="g2" style="margin-top:10px"><div><label>الإجمالي (فاضي = مجموع الأصناف <span id="gt">0</span>)</label><input id="gtv" inputmode="decimal" placeholder="تلقائي"></div><div><label>بعد الخصم (اللي عايزه)</label><input id="oaf" inputmode="decimal" placeholder="تلقائي"></div></div>
-<div class="row"><span>الخصم</span><input id="ds" inputmode="decimal" value="0" style="width:90px;font-weight:700" oninput="document.getElementById('oaf').value=''"><span>%</span><span class="mt">= <b id="dsa">0</b> ج</span></div>
-<div class="mt" style="margin-top:6px">اكتب الإجمالي وبعد الخصم وهو يحسبلك نسبة الخصم. أو اكتب النسبة وهو يحسب بعد الخصم.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px"><div><label>الإجمالي</label><input id="gtv" inputmode="decimal" placeholder="تلقائي" oninput="edId('gtv')"></div><div><label>بعد الخصم</label><input id="oaf" inputmode="decimal" placeholder="تلقائي" oninput="edId('oaf')"></div><div><label>الخصم %</label><input id="ds" inputmode="decimal" value="0" oninput="edId('ds')" style="font-weight:700"></div></div>
+<div class="mt" style="margin-top:8px">اكتب أي اتنين والتالت يتحسب لوحده. قيمة الخصم: <b id="dsa">0</b> ج. الإجمالي لو فاضي = مجموع الأصناف (<span id="gt">0</span>).</div>
 <div id="warn"></div>
 </div>
 
@@ -244,7 +248,7 @@ th{font-size:11.5px}
 <div><label>باقي (فاضي = تلقائي)</label><input id="orm" inputmode="decimal"></div>
 <div><label>إجمالي المديونية (فاضي = تلقائي)</label><input id="otd" inputmode="decimal"></div>
 </div>
-<label>الخط (جرّب وقارن مع الأصل)</label><select id="fnt" onchange="setFont()"><option>Noto Sans Arabic</option><option>IBM Plex Sans Arabic</option><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>Readex Pro</option><option>Amiri</option><option>Noto Naskh Arabic</option><option>Reem Kufi</option><option>IBM Plex Mono</option></select>
+<label>الخط (جرّب وقارن مع الأصل)</label><select id="fnt" onchange="setFont()"><option>خط الصورة</option><option>Noto Sans Arabic</option><option>IBM Plex Sans Arabic</option><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>Readex Pro</option><option>Amiri</option><option>Noto Naskh Arabic</option><option>Reem Kufi</option><option>IBM Plex Mono</option></select>
 <details style="margin-top:10px"><summary class="mt" style="cursor:pointer">شكل الفاتورة (بيتقرا من الصورة وتقدر تعدّله)</summary>
 <div class="g2"><div><label>الحدود</label><select id="sbd" onchange="syncSt()"><option value="box">مربعات</option><option value="line">خطوط بس</option></select></div>
 <div><label>رأس الجدول</label><select id="shf" onchange="syncSt()"><option value="none">بدون تعبئة</option><option value="fill">ملوّن</option></select></div>
@@ -285,12 +289,13 @@ th{font-size:11.5px}
 </div>
 <div id="inv"></div>
 <div class="bar noprint"><button onclick="lpToggle()"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="lpbl">معاينة</span></button><button class="am" onclick="saveIt('png')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>حفظ صورة</button><button onclick="shareIt()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>واتساب</button></div>
-<div class="ver noprint">الإصدار 1.17.0<span id="offs"></span></div>
+<div class="ver noprint">الإصدار 1.18.0<span id="offs"></span></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 var items=[{n:"",p:"",q:""}];
+document.getElementById("fnq").innerHTML=document.getElementById("fnt").innerHTML;
 var DL={sales:"مبيعات رقم",cust:"العميل",mgr:"المدير المسؤول",name:"اسم المنتج",price:"سعرالوحدة",qty:"الكمية",tot:"الاجمالي",aft:"بعد الخصم",pay:"نوع الدفع",paid:"مدفوع",rest:"باقي",prev:"المديونيه السابقة",totd:"اجمالي المديونيه"};
 var DS={bd:"box",hf:"none",hc:"#e5e7eb",bc:"#000000",bw:2,w:400};
 var tpl={L:Object.assign({},DL),st:Object.assign({},DS),x:[]};
@@ -312,11 +317,26 @@ function draw(){
  });
  document.getElementById("tb").innerHTML=h;upd();saveDraft();
 }
+var ED=[];
+function r2(x){return Math.round(x*100)/100}
+function edId(id){
+ var i=ED.indexOf(id);if(i>=0)ED.splice(i,1);
+ if(g(id)===""){
+  var th=["gtv","oaf","ds"].filter(function(x){return x!==id&&ED.indexOf(x)<0})[0];
+  if(th==="ds")$("ds").value="0";else if(th)$(th).value="";
+ }else{ED.push(id);if(ED.length>2)ED.shift()}
+}
 function upd(){
  var t=0;items.forEach(function(it,i){var v=num(it.p)*num(it.q);t+=v;var e=document.getElementById("r"+i);if(e)e.textContent=fmt(v)});
  document.getElementById("gt").textContent=fmt(t);
+ if(ED.length===2){
+  var th=["gtv","oaf","ds"].filter(function(x){return ED.indexOf(x)<0})[0];
+  if(th==="ds")$("ds").value=num(g("gtv"))>0?r2((num(g("gtv"))-num(g("oaf")))/num(g("gtv"))*100):0;
+  else if(th==="oaf")$("oaf").value=r2(num(g("gtv"))*(1-num(g("ds"))/100));
+  else if(num(g("ds"))<100)$("gtv").value=r2(num(g("oaf"))/(1-num(g("ds"))/100));
+ }
  var sb=g("gtv")!==""?num(g("gtv")):t,af,o=g("oaf");
- if(o!==""){af=num(o);if(document.activeElement!==$("ds"))$("ds").value=sb>0?Math.round((sb-af)/sb*10000)/100:0}
+ if(o!==""){af=num(o);if(document.activeElement!==$("ds"))$("ds").value=sb>0?r2((sb-af)/sb*100):0}
  else{af=sb-sb*num(g("ds"))/100;$("oaf").placeholder=fmt(af)}
  $("dsa").textContent=fmt(sb-af);$("chip").textContent=fmt(af)+" ج";checks();lv();
 }
@@ -348,7 +368,8 @@ function dtParts(v){
  var H=parseInt(t[0],10)||0,M=t[1]||"00",S=t[2]||"00",ap=H>=12?"PM":"AM",h=H%12;if(h===0)h=12;
  return{date:d.length===3?d[2]+"-"+d[1]+"-"+d[0]:"",time:String(h).padStart(2,"0")+":"+M+":"+S+" "+ap};
 }
-function setFont(){var v=document.getElementById("fnt").value,r=document.documentElement.style;r.setProperty("--af",'"'+v+'"');r.setProperty("--ifl",v==="Noto Sans Arabic"?'"Noto Sans"':'"'+v+'"')}
+function setFont(){var v=document.getElementById("fnt").value,r=document.documentElement.style,img=v==="خط الصورة",ar=img?"Noto Sans Arabic":v;r.setProperty("--af",'"'+ar+'"');r.setProperty("--ifl",(img||v==="Noto Sans Arabic")?'"Noto Sans"':'"'+v+'"');var q=document.getElementById("fnq");if(q)q.value=v}
+function setFontQ(){document.getElementById("fnt").value=document.getElementById("fnq").value;setFont();saveDraft();lv()}
 function fit(){var e=document.getElementById("inv");e.style.zoom=Math.min(1,(document.documentElement.clientWidth-28)/460)}
 window.addEventListener("resize",function(){fit();lvFit()});
 function invHtml(){
@@ -381,7 +402,7 @@ function lvNow(){if(!lpOn)return;paintInv($("lv"),invHtml());lvFit()}
 function lvFit(){var e=$("lv"),b=$("lpb");e.style.zoom=Math.min(1,(b.clientWidth-12)/460)}
 function loadOrig(){var o=$("lo");o.innerHTML=imgEl?'<img alt="" src="'+imgEl.src+'">':'<div class="mt" style="padding:16px;text-align:center">مفيش صورة أصلية مرفوعة.</div>'}
 function lpTab(n){lpT=n;$("lv").style.display=n===1?"block":"none";$("lo").style.display=n===2?"block":"none";$("lt1").classList.toggle("on",n===1);$("lt2").classList.toggle("on",n===2);if(n===2)loadOrig();else lvNow()}
-function lpH(){lpHi=(lpHi+1)%3;$("lpb").style.setProperty("--lh",["36vh","22vh","58vh"][lpHi]);lvFit()}
+function lpH(){lpHi=(lpHi+1)%3;$("lpb").style.setProperty("--lh",["30vh","18vh","55vh"][lpHi]);lvFit()}
 function lpToggle(){
  if(lpOn){lpOn=false;$("lp").style.display="none";$("lpbl").textContent="معاينة";archNow(false);return}
  lpOn=true;$("lp").style.display="block";$("lpbl").textContent="إخفاء المعاينة";archNow(false);lpTab(1);lvNow();
@@ -512,7 +533,7 @@ function nowStr(){var d=new Date(),p=function(n){return String(n).padStart(2,"0"
 function snap(){var f={};FIELDS.forEach(function(i){f[i]=document.getElementById(i).value});return{id:invId,f:f,items:items,rt:readRef.total,tp:tpl}}
 function saveDraft(){clearTimeout(svT);svT=setTimeout(function(){jset("inv_draft",snap())},400)}
 function loadSnap(s){
- if(!s||!s.f)return false;
+ ED=[];if(!s||!s.f)return false;
  FIELDS.forEach(function(i){var v=s.f[i];if(v!=null)$(i).value=v;else if(/^o(af|rm|td)$/.test(i))$(i).value=""});
  items=(s.items&&s.items.length)?s.items:[{n:"",p:"",q:""}];
  tpl={L:Object.assign({},DL,(s.tp||{}).L),st:Object.assign({},DS,(s.tp||{}).st),x:(s.tp&&s.tp.x)||[]};stUI();lbUI();xUI();invId=s.id||newId();readRef={total:s.rt==null?null:s.rt};setFont();return true;
@@ -558,7 +579,7 @@ function newInv(){
  archNow(false);
  ["orig","nw","cu","mg","gtv","pd","oaf","orm","otd"].forEach(function(i){document.getElementById(i).value=""});
  document.getElementById("ds").value="0";document.getElementById("pv").value="0";document.getElementById("dt").value=nowStr();
- items=[{n:"",p:"",q:""}];invId=newId();readRef={total:null};imgFile=null;imgEl=null;
+ ED=[];items=[{n:"",p:"",q:""}];invId=newId();readRef={total:null};imgFile=null;imgEl=null;
  document.getElementById("img").value="";if(lpOn&&lpT===2)loadOrig();
  document.getElementById("out").innerHTML="";document.getElementById("inv").style.display="none";document.getElementById("ocrs").textContent="";
  draw();go(0);document.getElementById("astat").textContent="فاتورة جديدة. بيانات الشركة واللوجو متحفظة.";
@@ -630,10 +651,12 @@ function xr(){var a=tpl.x.filter(function(r){return r.l||r.v});return a.length?'
 stUI();lbUI();xUI();
 var SEC=[["بيانات الفاتورة",'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'],["الأصناف",'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'],["الدفع والشكل",'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>'],["إصدار الفاتورة",'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>'],["الأرشيف",'<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/>'],["مفتاح Gemini",'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>']];
 $("nv").innerHTML=SEC.map(function(x,i){return '<button onclick="go('+i+')"><svg viewBox="0 0 24 24">'+x[1]+'</svg>'+x[0]+'</button>'}).join("");
+var SH=["بيانات","أصناف","دفع وشكل","إصدار","أرشيف","مفتاح"];
+$("tabs").innerHTML=SH.map(function(x,i){return '<button onclick="go('+i+')">'+x+'</button>'}).join("");
 function menu(o){$("sb").classList.toggle("open",!!o);$("ov").style.display=o?"block":"none"}
 function go(i){document.querySelectorAll(".wrap>.card").forEach(function(c,k){c.style.display=k===i?"":"none"});
  document.body.setAttribute("data-s",i);$("tt").textContent=SEC[i][0];
- [].forEach.call($("nv").children,function(b,k){b.className=k===i?"on":""});menu(0);window.scrollTo(0,0);try{sessionStorage.setItem("sec",i)}catch(e){}}
+ [].forEach.call($("nv").children,function(b,k){b.className=k===i?"on":""});[].forEach.call($("tabs").children,function(b,k){b.className=k===i?"on":"";if(k===i)try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}});menu(0);window.scrollTo(0,0);try{sessionStorage.setItem("sec",i)}catch(e){}}
 var s0=0;try{s0=+sessionStorage.getItem("sec")||0}catch(e){}
 draw();go(s0);
 </script>
